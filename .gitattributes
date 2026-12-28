@@ -1,0 +1,6 @@
+* text=auto
+*.cs text
+*.ts text
+*.sh text eol=lf
+*.png binary
+*.ico binary

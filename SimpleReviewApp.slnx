@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="simplereviewapp.client/simplereviewapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="SimpleReviewApp.Server/SimpleReviewApp.Server.csproj" />
+</Solution>
