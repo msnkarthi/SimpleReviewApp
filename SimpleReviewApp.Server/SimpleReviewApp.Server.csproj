@@ -1,22 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <SpaRoot>..\simplereviewapp.client</SpaRoot>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
     <SpaProxyServerUrl>https://localhost:61287</SpaProxyServerUrl>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
-      <Version>11.*-*</Version>
-    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaProxy" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SimpleReviewApp.Application\SimpleReviewApp.Application.csproj" />
+    <ProjectReference Include="..\SimpleReviewApp.Infrastructure\SimpleReviewApp.Infrastructure.csproj" />
     <ProjectReference Include="..\simplereviewapp.client\simplereviewapp.client.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>

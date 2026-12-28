@@ -1,7 +1,14 @@
 <Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimpleReviewApp.IntegrationTests/SimpleReviewApp.IntegrationTests.csproj" />
+    <Project Path="tests/SimpleReviewApp.UnitTests/SimpleReviewApp.UnitTests.csproj" />
+  </Folder>
+  <Project Path="SimpleReviewApp.Application/SimpleReviewApp.Application.csproj" />
+  <Project Path="SimpleReviewApp.Domain/SimpleReviewApp.Domain.csproj" />
+  <Project Path="SimpleReviewApp.Infrastructure/SimpleReviewApp.Infrastructure.csproj" />
+  <Project Path="SimpleReviewApp.Server/SimpleReviewApp.Server.csproj" />
   <Project Path="simplereviewapp.client/simplereviewapp.client.esproj">
     <Build />
     <Deploy />
   </Project>
-  <Project Path="SimpleReviewApp.Server/SimpleReviewApp.Server.csproj" />
 </Solution>

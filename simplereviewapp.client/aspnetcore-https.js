@@ -10,7 +10,12 @@ function isCertificateValid(certFilePath, keyFilePath, now = Date.now()) {
     const validFrom = Date.parse(certificate.validFrom);
     const validTo = Date.parse(certificate.validTo);
 
-    if (!Number.isFinite(validFrom) || !Number.isFinite(validTo) || now < validFrom || now > validTo) {
+    if (
+      !Number.isFinite(validFrom) ||
+      !Number.isFinite(validTo) ||
+      now < validFrom ||
+      now > validTo
+    ) {
       return false;
     }
 
@@ -27,11 +32,17 @@ function main(runDotnet = spawnSync) {
       ? `${process.env.APPDATA}/ASP.NET/https`
       : `${process.env.HOME}/.aspnet/https`;
 
-  const certificateArg = process.argv.map(arg => arg.match(/--name=(?<value>.+)/i)).filter(Boolean)[0];
-  const certificateName = certificateArg ? certificateArg.groups.value : process.env.npm_package_name;
+  const certificateArg = process.argv
+    .map((arg) => arg.match(/--name=(?<value>.+)/i))
+    .filter(Boolean)[0];
+  const certificateName = certificateArg
+    ? certificateArg.groups.value
+    : process.env.npm_package_name;
 
   if (!certificateName) {
-    console.error('Invalid certificate name. Run this script in the context of an npm/yarn script or pass --name=<<app>> explicitly.')
+    console.error(
+      'Invalid certificate name. Run this script in the context of an npm/yarn script or pass --name=<<app>> explicitly.',
+    );
     return -1;
   }
 
@@ -46,15 +57,11 @@ function main(runDotnet = spawnSync) {
     fs.rmSync(certFilePath, { force: true });
     fs.rmSync(keyFilePath, { force: true });
 
-    const result = runDotnet('dotnet', [
-      'dev-certs',
-      'https',
-      '--export-path',
-      certFilePath,
-      '--format',
-      'Pem',
-      '--no-password',
-    ], { stdio: 'inherit' });
+    const result = runDotnet(
+      'dotnet',
+      ['dev-certs', 'https', '--export-path', certFilePath, '--format', 'Pem', '--no-password'],
+      { stdio: 'inherit' },
+    );
 
     if (result.error) {
       console.error(`Failed to export the HTTPS developer certificate: ${result.error.message}`);

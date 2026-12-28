@@ -1,16 +1,16 @@
 const { env } = require('process');
 
-const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
-  env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'http://localhost:5090';
+const target = env.ASPNETCORE_HTTPS_PORT
+  ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}`
+  : env.ASPNETCORE_URLS
+    ? env.ASPNETCORE_URLS.split(';')[0]
+    : 'https://localhost:7090';
 
-const PROXY_CONFIG = [
+// Paths the API handles. Everything else belongs to the Angular router.
+module.exports = [
   {
-    context: [
-      "/weatherforecast",
-    ],
+    context: ['/api', '/auth', '/health', '/openapi'],
     target,
-    secure: false
-  }
-]
-
-module.exports = PROXY_CONFIG;
+    secure: false,
+  },
+];

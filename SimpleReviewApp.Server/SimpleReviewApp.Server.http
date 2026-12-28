@@ -1,11 +1,15 @@
-@SimpleReviewApp.Server_HostAddress = http://localhost:5090
+@host = https://localhost:7090
 
-GET {{SimpleReviewApp.Server_HostAddress}}/openapi/v1.json
+GET {{host}}/api/v1/status
 Accept: application/json
 
 ###
 
-GET {{SimpleReviewApp.Server_HostAddress}}/weatherforecast/
+GET {{host}}/health/ready
+
+###
+
+GET {{host}}/openapi/v1.json
 Accept: application/json
 
 ###

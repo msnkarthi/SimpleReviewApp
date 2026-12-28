@@ -1,6 +1,6 @@
 # Simple Review App: design
 
-Status: draft for review, revision 2, 2026-12-28. Nothing in this document is built yet.
+Status: draft for review, revision 2, 2026-12-28. Phase 0 is built; everything else is still to come.
 
 ## 1. Summary
 
@@ -658,7 +658,7 @@ Azure isn't needed until phase 6.
 | Entra External ID | Development-only sign-in handler, registered only in the Development environment |
 | Foundry models | Fake implementation returning fixed answers, so tests are free and repeatable |
 
-This PC also has LocalDB 2016 and a SQL Server 2019 instance. Both are too old for the `json` and `vector` types, so create a named 17.0 instance for this project instead of using the default one. LocalDB support for those two types is expected but untested: confirm it in phase 0.
+This PC also has LocalDB 2016 and a SQL Server 2019 instance. Both are too old for the `json` and `vector` types, so create a named 17.0 instance for this project instead of using the default one. A test on that instance confirmed that `json`, `vector` and `geography` columns work.
 
 ## 17. Build plan
 
@@ -679,15 +679,11 @@ Each phase ends with something that runs.
 
 Phase 4 tests the design: if adding universities and movies needs a new table or screen, the category model has failed and should be fixed before going on.
 
-### Starter project: fix in phase 0
+### Phase 0 notes
 
-- `app.spec.ts` ends with `};` instead of `});`, which is a syntax error, so the tests can't compile.
-- `app.ts` stores `forecasts` in a plain field. The project has no `zone.js`, so the page may not refresh when data arrives; use a signal.
-- `app-module.ts` uses NgModules and the deprecated `HttpClientModule`. Move to standalone bootstrap and `provideHttpClient`.
-- `angular.json` points at `karma.conf.js`, but the project installs Vitest.
-- `proxy.conf.js` forwards only `/weatherforecast`. Forward `/api` and `/auth`.
-- `launchSettings.json` has only an HTTP profile. Secure cookies and sign-in need HTTPS.
-- `package.json` uses `*` versions, and the SpaProxy package allows previews. Pin both.
+- The `Worker` project isn't created yet. It arrives in phase 6, when Functions replaces the in-process handler.
+- CI runs on Linux, which has no LocalDB. From phase 1, database tests there need a SQL Server 2025 container.
+- Linux in CI and Windows locally also check that the code doesn't depend on one operating system.
 
 ## 18. Sources
 

@@ -1,0 +1,15 @@
+<h1>Rate and review anything</h1>
+
+<p role="status">
+  @if (api.error()) {
+    The API can't be reached.
+  } @else if (api.hasValue()) {
+    The API is connected.
+  } @else {
+    Connecting to the API…
+  }
+</p>
+
+@if (api.error()) {
+  <button type="button" (click)="api.reload()">Try again</button>
+}

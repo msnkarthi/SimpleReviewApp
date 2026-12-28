@@ -1,14 +1,16 @@
-﻿:host {
-    max-width: 1280px;
-    padding: 2rem;
-    text-align: center;
+header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #d0d7de;
 }
 
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
+header a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-table {
-    margin: 0 auto;
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
 }

@@ -1,0 +1,8 @@
+dist/
+.angular/
+coverage/
+obj/
+bin/
+package-lock.json
+*.md
+*.esproj
