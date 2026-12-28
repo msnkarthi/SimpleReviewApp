@@ -9,7 +9,7 @@ const target = env.ASPNETCORE_HTTPS_PORT
 // Paths the API handles. Everything else belongs to the Angular router.
 module.exports = [
   {
-    context: ['/api', '/auth', '/health', '/openapi'],
+    context: ['/api', '/auth', '/health', '/openapi', '/swagger'],
     target,
     secure: false,
   },

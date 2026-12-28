@@ -18,6 +18,8 @@ dotnet run --project SimpleReviewApp.Server
 
 Then open <https://localhost:61287>. In Visual Studio, set `SimpleReviewApp.Server` as the startup project and press F5.
 
+To try the API, open Swagger UI at <https://localhost:7090/swagger>. It exists only in development. The `https (Swagger)` launch profile opens it for you.
+
 ## Check it
 
 | Check | Command |

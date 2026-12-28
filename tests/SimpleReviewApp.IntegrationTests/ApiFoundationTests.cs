@@ -42,6 +42,21 @@ public class ApiFoundationTests(WebApplicationFactory<Program> factory)
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
     }
 
+    [Theory]
+    [InlineData("Development", HttpStatusCode.OK)]
+    [InlineData("Production", HttpStatusCode.NotFound)]
+    public async Task Swagger_ui_and_api_document_exist_only_in_development(string environment, HttpStatusCode expected)
+    {
+        using var app = factory.WithWebHostBuilder(b => b.UseEnvironment(environment));
+        using var client = app.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+
+        var page = await client.GetAsync("/swagger/index.html", Cancel);
+        var document = await client.GetAsync("/openapi/v1.json", Cancel);
+
+        Assert.Equal(expected, page.StatusCode);
+        Assert.Equal(expected, document.StatusCode);
+    }
+
     [Fact]
     public async Task Http_is_redirected_to_https()
     {

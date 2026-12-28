@@ -28,7 +28,9 @@ app.MapStaticAssets();
 
 if (app.Environment.IsDevelopment())
 {
+    // Development only: Swagger UI at /swagger, reading the built-in OpenAPI document.
     app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Simple Review App v1"));
 }
 
 app.MapHealthEndpoints();
